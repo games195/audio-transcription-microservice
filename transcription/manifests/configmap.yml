@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: transcription-configmap
+data:
+  AUDIO_QUEUE: "audio"
+  TEXT_QUEUE: "text"

@@ -1,0 +1,5 @@
+curl -X POST http://audio-transcription.local/login -u ale@email.com:123
+
+curl -X POST -F 'file=@./demo_audio.wav' -H 'Authorization: Bearer {JWT_TOKEN}' http://audio-transcription.local/upload
+
+curl --output transcription.txt -X GET -H 'Authorization: Bearer {JWT_TOKEN}' "http://audio-transcription.local/download?file_id={FILE_ID}"

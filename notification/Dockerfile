@@ -1,0 +1,12 @@
+FROM python:3.13-slim-trixie
+
+RUN apt update && apt install -y --no-install-recommends --no-install-suggests \
+    build-essential \
+    && pip install --no-cache-dir --upgrade pip
+
+WORKDIR /app
+COPY ./requirements.txt /app
+RUN pip install --no-cache-dir -r /app/requirements.txt
+COPY . /app
+
+CMD ["python", "consumer.py"]

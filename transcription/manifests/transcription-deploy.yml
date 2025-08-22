@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: transcription
+  labels:
+    app: transcription
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: transcription
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 8
+  template:
+    metadata:
+      labels:
+        app: transcription
+    spec:
+      containers:
+        - name: transcription
+          image: transcription
+          imagePullPolicy: Never
+          envFrom:
+            - configMapRef:
+                name: transcription-configmap
+            - secretRef:
+                name: transcription-secret
